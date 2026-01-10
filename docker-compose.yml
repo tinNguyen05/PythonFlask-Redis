@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  flask-app:
+    container_name: devops-flask-app
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis-db
+      - REDIS_PORT=6379
+    depends_on:
+      - redis-db
+    networks:
+      - devops-network
+    
+  redis-db:
+    container_name: devops-redis-db
+    image: "redis:alpine"
+    volumes:
+      - redis_data:/data
+    networks:
+      - devops-network
+
+volumes:
+  redis_data:
+
+networks:
+  devops-network:
+    driver: bridge 
